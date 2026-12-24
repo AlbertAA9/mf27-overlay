@@ -56,22 +56,6 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 ---
 
-## Building `cards.zip` Manually
-
-Generate `cards.zip` + `cards.json` using only the Python 3 standard library:
-
-```bash
-python tools/build_madfut27_db.py --out dist
-```
-
-Verify the probability engine math:
-
-```bash
-python tools/test_engine.py
-```
-
----
-
 ## Known Limitations & Reporting Issues
 
 - Detection coordinates are primarily tuned for portrait phones (tested live on `1080×2340`). Tablets, foldables, or landscape orientations may need calibration.
