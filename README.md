@@ -1,5 +1,7 @@
 # MF27 Overlay (Android)
 
+**English** | [Русский](README.ru.md)
+
 An unofficial Android floating overlay app (**English / Русский UI**) for the **Higher or Lower** mode in **MADFUT 27**. It captures your screen locally with `MediaProjection`, reads the active card and clue circles on-device, checks them against the **MADFUT 27** card database (not EA FC 27), and displays a compact floating verdict above the game:
 
 - **HIGHER** (green) — unanimous higher or weighted probability `>= 70%`
