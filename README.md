@@ -46,10 +46,7 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 1. Install the APK and open **MF27 Overlay**.
 2. Grant **Display over other apps** and **Notifications** (Android 13+).
-3. Load the MADFUT 27 database:
-   - Tap **Sync Live** directly inside the app, **or**
-   - Tap **Import cards.zip** (offline), **or**
-   - Enter a `https://` URL to `cards.zip` and tap **Download URL**.
+3. Load the MADFUT 27 database by tapping **Sync Live** inside the app.
 4. *(Optional)* Toggle **Auto-tap** and enable **MF27 Overlay Auto-Tap** in Accessibility settings.
    - **Samsung / One UI (Android 13+):** if the toggle is greyed out (*Restricted setting*), open **Settings → Apps → MF27 Overlay → ⋮ → Allow restricted settings**, then enable the Accessibility service.
 5. Tap **Start Overlay**, confirm the Android screen-capture prompt, and open **MADFUT 27 → Higher or Lower**.
