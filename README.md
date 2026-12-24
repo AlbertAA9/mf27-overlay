@@ -57,6 +57,28 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 ---
 
+## Security & Play Protect Warnings
+
+### Why does Android / Play Protect show a warning?
+- Any APK installed outside Google Play (sideloaded from GitHub) and signed with an independent developer key triggers Play Protect's *"Unknown developer"* / *"Unsafe app blocked"* prompt.
+- Apps that use **Display over other apps** (`SYSTEM_ALERT_WINDOW`), **Screen capture** (`MediaProjection`), or an optional **Accessibility service** receive extra scrutiny from Android security checks even when completely benign.
+
+### How to install safely (without turning off Play Protect)
+1. When Play Protect blocks the APK, tap **More details → Install anyway**. *(You do **not** need to disable Play Protect globally.)*
+2. If you choose to enable the optional **Auto-tap** feature on **Android 13+ / Samsung One UI** and the toggle is greyed out (*Restricted setting*): open **Settings → Apps → MF27 Overlay → ⋮ → Allow restricted settings**, then enable **MF27 Overlay Auto-Tap** in Accessibility settings.
+
+### Why this app is safe to inspect & verify
+- **100% open source (MIT):** all Kotlin source code is public in this repository.
+- **Built transparently by GitHub Actions:** every Release APK is compiled directly from the public source code in this repository, signed with one consistent upload key so updates install cleanly in place.
+- **Local-only screen reading:** frames are processed in memory on your device (Google ML Kit OCR + pure-Kotlin badge matching). **No screenshots, stats, or personal data are ever uploaded to any server.**
+- **Minimal permissions:**
+  - `INTERNET` is used only to download the MADFUT 27 card database/icons (`Sync Live`) and check GitHub Releases for updates.
+  - `AutoTapService` is **OFF by default**, strictly gesture-only (`canRetrieveWindowContent="false"`), and cannot read window text, passwords, or keystrokes.
+  - No `REQUEST_INSTALL_PACKAGES` permission (updates open directly in your browser).
+- You can always scan any downloaded `.apk` yourself (e.g. via VirusTotal) or build it from source.
+
+---
+
 ## First-Time Setup on Android
 
 1. Install the APK and open **MF27 Overlay**.
