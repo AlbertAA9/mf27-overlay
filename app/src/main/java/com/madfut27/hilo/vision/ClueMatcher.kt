@@ -282,32 +282,41 @@ class ClueMatcher(
         } else {
             var top = finalResults.first()
 
-            // Hue tiebreaker between rare_gold (~47°) and rare_bronze (~29°)
+            // Direct hue discriminator between rare_gold (~46.3°) and rare_bronze (~27.5°).
+            // Both share the exact same card silhouette, so score can flip on slight crop shifts
+            // (e.g. r=62 vs r=60); warm foreground hue (12°..65°) separates them reliably.
+            var resolvedTypeValue: String? = null
             if (top.template.field == ClueField.TYPE &&
                 (top.template.rawValue == "rare_gold" || top.template.rawValue == "rare_bronze")
             ) {
-                val alt = finalResults.firstOrNull {
-                    it.template.field == ClueField.TYPE &&
-                        (it.template.rawValue == "rare_gold" || it.template.rawValue == "rare_bronze") &&
-                        it.template.rawValue != top.template.rawValue &&
-                        top.score - it.score <= 0.12f
-                }
-                if (alt != null) {
-                    val hue = medianForegroundHue(prepared, fgMask)
-                    if (hue != null) {
-                        val goldDiff = abs(hue - 47f)
-                        val bronzeDiff = abs(hue - 29f)
-                        val want = if (goldDiff < bronzeDiff - 4f) "rare_gold"
-                        else if (bronzeDiff < goldDiff - 4f) "rare_bronze"
-                        else top.template.rawValue
-                        if (alt.template.rawValue == want) top = alt
+                val hue = medianWarmForegroundHue(prepared, fgMask)
+                if (hue != null) {
+                    val want = when {
+                        hue >= 39f -> "rare_gold"
+                        hue <= 34f -> "rare_bronze"
+                        else -> top.template.rawValue
+                    }
+                    resolvedTypeValue = want
+                    if (want != top.template.rawValue) {
+                        val altTpl = finalResults.firstOrNull {
+                            it.template.field == ClueField.TYPE && it.template.rawValue == want
+                        }?.template ?: templates.firstOrNull {
+                            it.field == ClueField.TYPE && it.rawValue == want
+                        }
+                        if (altTpl != null) {
+                            top = Scored(altTpl, top.score)
+                        }
                     }
                 }
             }
 
-            val near = finalResults
-                .filter { it.template.field == top.template.field && top.score - it.score <= DOUBT_MARGIN }
-                .take(3)
+            val near = if (resolvedTypeValue != null) {
+                listOf(top)
+            } else {
+                finalResults
+                    .filter { it.template.field == top.template.field && top.score - it.score <= DOUBT_MARGIN }
+                    .take(3)
+            }
             val values = near.map { it.template.rawValue }.distinct()
             val label = values.joinToString(" / ") { names.labelFor(top.template.field, it) }
             val clue = RecognizedClue(
@@ -536,15 +545,16 @@ class ClueMatcher(
         return ncc - 0.005f * meanDiff - 0.25f * uncovered - 0.25f * outsideFg
     }
 
-    private fun medianForegroundHue(px: IntArray, fgMask: BooleanArray): Float? {
+    private fun medianWarmForegroundHue(px: IntArray, fgMask: BooleanArray): Float? {
         val hues = ArrayList<Float>()
         val hsv = FloatArray(3)
         for (i in px.indices step 2) {
             if (!fgMask[i]) continue
             Color.colorToHSV(px[i], hsv)
-            if (hsv[1] > 0.22f && hsv[2] > 0.25f) hues.add(hsv[0])
+            // Ignore purple ring glow/background by sampling only gold/bronze hues (12°..65°)
+            if (hsv[1] > 0.22f && hsv[2] > 0.25f && hsv[0] in 12f..65f) hues.add(hsv[0])
         }
-        if (hues.size < 10) return null
+        if (hues.size < 20) return null
         hues.sort()
         return hues[hues.size / 2]
     }
