@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MF27 Overlay</string>
+    <string name="app_subtitle">Локальный оверлей и расчёт вероятностей для MADFUT 27 Higher or Lower</string>
+
+    <string name="section_permissions">1. Разрешения</string>
+    <string name="overlay_permission_title">Поверх других приложений</string>
+    <string name="notifications_permission_title">Уведомления (Android 13+)</string>
+    <string name="grant">Выдать</string>
+    <string name="granted">Готово</string>
+
+    <string name="section_database">2. База карт MADFUT 27</string>
+    <string name="db_not_loaded">База ещё не загружена</string>
+    <string name="db_loaded_fmt">Загружено: %1$d карт MADFUT 27 · %2$d иконок\nОбновлено: %3$s</string>
+    <string name="db_ready_fmt">Готово: %1$d карт MADFUT 27 · %2$d иконок</string>
+    <string name="db_updated_toast">База обновлена (%1$d карт)</string>
+    <string name="db_update_failed_toast">Ошибка обновления БД: %1$s</string>
+    <string name="db_error_fmt">Ошибка: %1$s</string>
+    <string name="db_sync_live">Обновить онлайн</string>
+    <string name="db_import_zip">Импорт cards.zip</string>
+    <string name="db_download_url">Скачать по URL</string>
+    <string name="db_url_hint">https://.../cards.zip</string>
+    <string name="db_sources_note">Источники: madfutdata.com/27 и trivela-madfut Firestore (не EA FC 27). Данные хранятся локально.</string>
+    <string name="db_invalid_url">Введите корректный https:// URL на cards.zip</string>
+    <string name="db_sync_first">Сначала загрузите или импортируйте базу MADFUT 27</string>
+
+    <string name="section_overlay">3. Плавающий оверлей</string>
+    <string name="service_idle">Статус: ожидание. Оверлей только читает экран (без автотапа).</string>
+    <string name="service_running">Статус: работает! Откройте MADFUT 27 Higher or Lower.</string>
+    <string name="capture_denied">Разрешение на захват экрана не выдано</string>
+    <string name="start_overlay">Запустить оверлей</string>
+    <string name="stop_overlay">Остановить</string>
+    <string name="start_demo">Демо-оверлей</string>
+    <string name="close_demo">Закрыть демо</string>
+
+    <string name="opt_skip_rule">Предлагать SKIP при вероятности ниже 70%</string>
+    <string name="opt_small_pool">Показывать карты в оверлее, если пул ≤ 5</string>
+    <string name="opt_show_debug">Показывать OCR-отладку и подсказки в оверлее</string>
+    <string name="opt_save_logs">Писать лог игры (последние 2 хода, без Wi-Fi ADB)</string>
+    <string name="opt_auto_tap">Автотап HIGHER / LOWER / SKIP (&lt;70%, если есть) / NEXT ROUND</string>
+    <string name="opt_auto_tap_end">Автотап NO THANKS / CONTINUE (с защитой от рекламы)</string>
+
+    <string name="btn_copy">Копировать</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="btn_enable">Включить</string>
+    <string name="btn_settings">Настройки</string>
+
+    <string name="log_empty">Лог: пусто</string>
+    <string name="log_armed">Лог: готов к записи следующей игры</string>
+    <string name="log_recording_fmt">Идёт запись: %1$d строк</string>
+    <string name="log_saved_fmt">Сохранён лог: %1$d строк · Можно копировать</string>
+    <string name="log_toast_armed">Лог запишется при следующем запуске оверлея</string>
+    <string name="log_toast_mid">Запись лога текущей сессии включена</string>
+    <string name="log_toast_copied">Скопировано %1$d строк лога в буфер обмена</string>
+    <string name="log_toast_none">Сохранённых логов пока нет</string>
+
+    <string name="a11y_on">Спецвозможности: ВКЛ (на свой риск)</string>
+    <string name="a11y_off">Спецвозможности: ВЫКЛ (нужны для автотапа)</string>
+    <string name="a11y_toast">Включите «MF27 Overlay Auto-Tap» в настройках спецвозможностей</string>
+
+    <string name="section_stats">Локальная статистика</string>
+    <string name="reset_stats">Сброс</string>
+    <string name="stats_fmt">Игры: %1$d  |  Лучший стрик: %2$d  |  Очки: %3$d</string>
+
+    <string name="btn_check_updates">Проверить обновления</string>
+    <string name="version_fmt">Версия %1$s</string>
+    <string name="update_title">Доступно обновление: %1$s</string>
+    <string name="update_no_notes">На GitHub Releases доступна новая версия.</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_later">Позже</string>
+    <string name="update_up_to_date">Установлена последняя версия (%1$s)</string>
+    <string name="update_failed">Не удалось проверить обновления: %1$s</string>
+
+    <string name="notif_channel_name">Сервис оверлея HiLo</string>
+    <string name="notif_channel_desc">Поддерживает захват экрана во время игры в MADFUT 27</string>
+    <string name="notif_title">MF27 Overlay работает</string>
+    <string name="notif_text">Локальное чтение экрана. Нажмите «Стоп», чтобы остановить.</string>
+    <string name="notif_stop">Стоп</string>
+
+    <string name="verdict_higher">ВЫШЕ</string>
+    <string name="verdict_lower">НИЖЕ</string>
+    <string name="verdict_skip">SKIP</string>
+    <string name="verdict_waiting">СКАНИРОВАНИЕ</string>
+    <string name="overlay_default_sub">Откройте Higher or Lower в MADFUT 27</string>
+    <string name="overlay_demo_next">След. демо</string>
+    <string name="overlay_stop">Стоп</string>
+
+    <string name="auto_tap_service_desc">Необязательный автокликер кнопок Higher / Lower в MADFUT 27 (работает только при включении внутри MF27 Overlay).</string>
+</resources>

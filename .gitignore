@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build/
+app/build/
+dist/
+_build/
+__pycache__/
+*.pyc
+*.apk
+*.aab
+*.keystore
+*.jks
+app/src/main/assets/cards.zip
+tools/overrides/

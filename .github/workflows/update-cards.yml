@@ -1,0 +1,31 @@
+name: Build MADFUT 27 Cards Database
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build cards.zip and cards.json (MADFUT 27)
+        run: python tools/build_madfut27_db.py --out dist
+
+      - name: Upload database artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: madfut27-cards-db
+          path: |
+            dist/cards.zip
+            dist/cards.json
