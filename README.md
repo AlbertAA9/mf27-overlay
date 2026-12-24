@@ -59,13 +59,19 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 ## Security & Play Protect Warnings
 
-### Why does Android / Play Protect show a warning?
-- Any APK installed outside Google Play (sideloaded from GitHub) and signed with an independent developer key triggers Play Protect's *"Unknown developer"* / *"Unsafe app blocked"* prompt.
-- Apps that use **Display over other apps** (`SYSTEM_ALERT_WINDOW`), **Screen capture** (`MediaProjection`), or an optional **Accessibility service** receive extra scrutiny from Android security checks even when completely benign.
+### Why does Android / Play Protect show a warning or block?
+- Any APK installed outside Google Play (sideloaded from GitHub) and signed with an independent developer key triggers Play Protect's *"Unknown developer"* prompt.
+- On newer Android devices, Google's **Enhanced Fraud Protection** hard-blocks sideloaded APKs (showing **only an `OK` button**, with no *"Install anyway"* option) whenever the manifest declares an Accessibility service (`BIND_ACCESSIBILITY_SERVICE`, used here strictly for the optional `Auto-tap` feature).
 
-### How to install safely (without turning off Play Protect)
-1. When Play Protect blocks the APK, tap **More details → Install anyway**. *(You do **not** need to disable Play Protect globally.)*
-2. If you choose to enable the optional **Auto-tap** feature on **Android 13+ / Samsung One UI** and the toggle is greyed out (*Restricted setting*): open **Settings → Apps → MF27 Overlay → ⋮ → Allow restricted settings**, then enable **MF27 Overlay Auto-Tap** in Accessibility settings.
+### How to install safely
+- **If you see *"More details → Install anyway"*:** tap **More details → Install anyway** (no need to disable Play Protect).
+- **If Play Protect hard-blocks it with only an `OK` button** (*"App blocked to protect your device"*):
+  1. Open **Google Play Store → Profile icon → Play Protect → Settings gear (top right)**.
+  2. Temporarily turn **OFF** *"Scan apps with Play Protect"*.
+  3. Install `MF27-Overlay-v*.apk`.
+  4. Turn *"Scan apps with Play Protect"* right back **ON**.
+  - *(Alternative without toggling Play Protect: install over USB/Wi-Fi using `adb install MF27-Overlay-v*.apk`.)*
+- **If you enable optional Auto-tap on Android 13+ / Samsung One UI** and the toggle is greyed out (*Restricted setting*): open **Settings → Apps → MF27 Overlay → ⋮ → Allow restricted settings**, then enable **MF27 Overlay Auto-Tap** in Accessibility settings.
 
 ### Why this app is safe to inspect & verify
 - **100% open source (MIT):** all Kotlin source code is public in this repository.
