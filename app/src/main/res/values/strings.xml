@@ -3,6 +3,11 @@
     <string name="app_name">MF27 Overlay</string>
     <string name="app_subtitle">Local screen reader &amp; probability overlay for MADFUT 27 Higher or Lower</string>
 
+    <string name="tab_main">Main</string>
+    <string name="tab_developer">Developer</string>
+    <string name="section_dev_debug">Diagnostics &amp; Logs</string>
+    <string name="section_dev_db">Manual Database Tools</string>
+
     <string name="section_permissions">1. Permissions</string>
     <string name="overlay_permission_title">Display over other apps</string>
     <string name="notifications_permission_title">Notifications (Android 13+)</string>

@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.tabs.TabLayout
 import com.madfut27.hilo.data.CardDatabase
 import com.madfut27.hilo.data.DatabaseRepository
 import com.madfut27.hilo.databinding.ActivityMainBinding
@@ -96,6 +97,16 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnLangEn.setOnClickListener { switchLanguage("en") }
         binding.btnLangRu.setOnClickListener { switchLanguage("ru") }
+
+        binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                val isDev = tab.position == 1
+                binding.tabMainContainer.visibility = if (isDev) View.GONE else View.VISIBLE
+                binding.tabDevContainer.visibility = if (isDev) View.VISIBLE else View.GONE
+            }
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
 
         binding.etDbUrl.setText(statsStore.lastDbUrl)
         binding.switchSkipRule.isChecked = statsStore.preferSkipWhenUncertain

@@ -759,6 +759,7 @@ class DatabaseRepository(private val context: Context) {
         while (r.hasNext()) {
             when (r.nextName()) {
                 "fields" -> readDesignFields(r, designs)
+                "mapValue" -> readDesignMapValue(r, designs)
                 else -> r.skipValue()
             }
         }
@@ -807,6 +808,18 @@ class DatabaseRepository(private val context: Context) {
 
     private fun readDesignEntry(r: JsonReader, designs: MutableMap<String, Pair<String, String>>) {
         if (r.peek() != JsonToken.BEGIN_OBJECT) { r.skipValue(); return }
+        r.beginObject()
+        while (r.hasNext()) {
+            when (r.nextName()) {
+                "mapValue" -> readDesignMapValue(r, designs)
+                else -> r.skipValue()
+            }
+        }
+        r.endObject()
+    }
+
+    private fun readDesignMapValue(r: JsonReader, designs: MutableMap<String, Pair<String, String>>) {
+        if (r.peek() != JsonToken.BEGIN_OBJECT) { r.skipValue(); return }
         var id: String? = null
         var name: String? = null
         var micro: String? = null
@@ -814,26 +827,15 @@ class DatabaseRepository(private val context: Context) {
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
-                "mapValue" -> {
+                "fields" -> {
                     if (r.peek() == JsonToken.BEGIN_OBJECT) {
                         r.beginObject()
                         while (r.hasNext()) {
                             when (r.nextName()) {
-                                "fields" -> {
-                                    if (r.peek() == JsonToken.BEGIN_OBJECT) {
-                                        r.beginObject()
-                                        while (r.hasNext()) {
-                                            when (r.nextName()) {
-                                                "id" -> id = readScalarAsString(r)
-                                                "name" -> name = readScalarAsString(r)
-                                                "url_micro" -> micro = readScalarAsString(r)
-                                                "url_small" -> small = readScalarAsString(r)
-                                                else -> r.skipValue()
-                                            }
-                                        }
-                                        r.endObject()
-                                    } else r.skipValue()
-                                }
+                                "id" -> id = readScalarAsString(r)
+                                "name" -> name = readScalarAsString(r)
+                                "url_micro" -> micro = readScalarAsString(r)
+                                "url_small" -> small = readScalarAsString(r)
                                 else -> r.skipValue()
                             }
                         }

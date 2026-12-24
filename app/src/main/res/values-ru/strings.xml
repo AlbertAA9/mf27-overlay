@@ -3,6 +3,11 @@
     <string name="app_name">MF27 Overlay</string>
     <string name="app_subtitle">Локальный оверлей и расчёт вероятностей для MADFUT 27 Higher or Lower</string>
 
+    <string name="tab_main">Главная</string>
+    <string name="tab_developer">Разработчик</string>
+    <string name="section_dev_debug">Диагностика и логи</string>
+    <string name="section_dev_db">Ручная работа с базой</string>
+
     <string name="section_permissions">1. Разрешения</string>
     <string name="overlay_permission_title">Поверх других приложений</string>
     <string name="notifications_permission_title">Уведомления (Android 13+)</string>
