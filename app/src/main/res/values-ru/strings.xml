@@ -76,6 +76,10 @@
     <string name="update_up_to_date">Установлена последняя версия (%1$s)</string>
     <string name="update_failed">Не удалось проверить обновления: %1$s</string>
 
+    <string name="section_links">Проект и сообщество</string>
+    <string name="btn_open_github">GitHub</string>
+    <string name="btn_open_telegram">Telegram</string>
+
     <string name="notif_channel_name">Сервис оверлея HiLo</string>
     <string name="notif_channel_desc">Поддерживает захват экрана во время игры в MADFUT 27</string>
     <string name="notif_title">MF27 Overlay работает</string>

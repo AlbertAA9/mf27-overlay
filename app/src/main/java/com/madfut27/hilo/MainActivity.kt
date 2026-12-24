@@ -197,6 +197,8 @@ class MainActivity : AppCompatActivity() {
             refreshUiState()
         }
         binding.btnCheckUpdates.setOnClickListener { checkForUpdates(manual = true) }
+        binding.btnOpenGithub.setOnClickListener { openUrl("https://github.com/AlbertAA9/mf27-overlay") }
+        binding.btnOpenTelegram.setOnClickListener { openUrl("https://t.me/mfoverlay") }
         binding.tvVersion.text = getString(R.string.version_fmt, UpdateChecker.currentVersionName(this))
 
         refreshUiState()
@@ -282,6 +284,12 @@ class MainActivity : AppCompatActivity() {
         binding.btnLangRu.setTextColor(
             ContextCompat.getColor(this, if (isRu) R.color.bg_screen else R.color.text_secondary)
         )
+    }
+
+    private fun openUrl(url: String) {
+        runCatching {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
     }
 
     private fun switchLanguage(lang: String) {

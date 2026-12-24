@@ -76,6 +76,10 @@
     <string name="update_up_to_date">You have the latest version (%1$s)</string>
     <string name="update_failed">Could not check updates: %1$s</string>
 
+    <string name="section_links">Project &amp; Community</string>
+    <string name="btn_open_github">GitHub</string>
+    <string name="btn_open_telegram">Telegram</string>
+
     <string name="notif_channel_name">HiLo Overlay Service</string>
     <string name="notif_channel_desc">Keeps screen capture active while playing MADFUT 27</string>
     <string name="notif_title">MF27 Overlay is running</string>
