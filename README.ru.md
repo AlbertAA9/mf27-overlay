@@ -12,6 +12,21 @@
 
 ---
 
+## Скриншоты и демо
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="240" alt="Демо работы MF27 Overlay" />
+</p>
+
+<p align="center">
+  <img src="docs/media/app.png" width="180" alt="Главный экран" />
+  <img src="docs/media/higher.png" width="180" alt="HIGHER 100%" />
+  <img src="docs/media/lower.png" width="180" alt="LOWER 84%" />
+  <img src="docs/media/skip.png" width="180" alt="SKIP 69%" />
+</p>
+
+---
+
 ## Возможности
 
 - **Плавающий оверлей и захват экрана на устройстве** (`MediaProjection` + `SYSTEM_ALERT_WINDOW`) — перетаскивание, сворачивание/разворачивание, позиция по умолчанию сверху по центру (не перекрывает игровые кнопки) и быстрая остановка.

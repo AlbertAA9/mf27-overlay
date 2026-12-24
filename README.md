@@ -12,6 +12,21 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 ---
 
+## Screenshots & Demo
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="240" alt="MF27 Overlay live demo" />
+</p>
+
+<p align="center">
+  <img src="docs/media/app.png" width="180" alt="Main screen" />
+  <img src="docs/media/higher.png" width="180" alt="HIGHER 100%" />
+  <img src="docs/media/lower.png" width="180" alt="LOWER 84%" />
+  <img src="docs/media/skip.png" width="180" alt="SKIP 69%" />
+</p>
+
+---
+
 ## Features
 
 - **On-device screen capture & floating overlay** (`MediaProjection` + `SYSTEM_ALERT_WINDOW`) — drag-to-move, expand/collapse drawer, top-center default placement so game buttons stay uncovered, and instant Stop action.
