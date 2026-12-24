@@ -32,18 +32,11 @@ All screen reading happens locally on your device. No screenshots are uploaded a
 
 ---
 
-## Building the APK
+## Download & Install
 
-### Option A: GitHub Actions (no Android SDK needed)
-1. Push this repository to GitHub.
-2. Open **Actions → Build Android APK**.
-3. Download the `mf27-overlay-debug-apk` artifact and install `app-debug.apk` on Android 8.0+ (API 26+).
-
-> For public releases, configure a signed Release APK using your own upload keystore stored in **GitHub Secrets** (never commit `*.keystore` files).
-
-### Option B: Local Build (Android Studio / Gradle)
-1. Open the folder in Android Studio (JDK 17, Android SDK 35).
-2. Run `gradle testDebugUnitTest assembleDebug` or **Build → Build APK(s)**.
+1. Open the [**Releases**](https://github.com/AlbertAA9/mf27-overlay/releases/latest) page and download the latest `MF27-Overlay-v*.apk` (Android 8.0+ / API 26+).
+2. Install the APK on your device.
+3. Future versions will be offered automatically inside the app (via **Check for updates**).
 
 ---
 
